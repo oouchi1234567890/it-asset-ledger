@@ -181,3 +181,11 @@ Remaining work:
 - License calculations and prices are for reference only. They do not guarantee the latest official contract terms, prices, or actual billing amounts of each vendor.
 - Test backup and restoration with fictional data, and avoid overwriting existing data unintentionally.
 - See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for information about third-party dependencies.
+
+## 10. Disclaimer
+
+This software is provided "AS IS", without any express or implied warranty of accuracy, safety, operation, or fitness for a particular purpose.
+
+Use of this software is at the user's own discretion and risk. To the extent permitted by applicable law, the developer and provider shall not be liable for any damage, loss or corruption of data, business interruption, costs, lost profits, or other direct or indirect losses arising from the use of or inability to use this software.
+
+This disclaimer does not apply to any liability that cannot be limited or excluded under applicable law.
