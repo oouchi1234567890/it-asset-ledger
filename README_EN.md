@@ -2,6 +2,8 @@
 
 [日本語](README.md) | **English**
 
+I’m developing this app to learn how an IT asset ledger works and how to build one.
+
 A web application for centrally managing and visualizing IT assets, software licenses, contract renewal dates, license shortages and surpluses, and estimated costs.
 
 This is a prototype for local evaluation, built with React, TypeScript, and Cloudflare D1.
