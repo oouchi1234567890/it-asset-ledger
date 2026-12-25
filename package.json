@@ -1,0 +1,33 @@
+{
+  "name": "oshin-license-register-d1",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4174 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit --pretty false",
+    "test": "vitest run",
+    "db:migrate": "wrangler d1 migrations apply oshin-it-assets-local --local",
+    "db:migrations:list": "wrangler d1 migrations list oshin-it-assets-local --local"
+  },
+  "dependencies": {
+    "hono": "4.13.13",
+    "lucide-react": "^1.54.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.63.1",
+    "@cloudflare/vitest-plugin": "1.4.0",
+    "@cloudflare/workers-types": "5.20261009.1",
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.1.2",
+    "typescript": "5.9.3",
+    "vite": "8.3.4",
+    "vitest": "4.1.12",
+    "wrangler": "4.149.0"
+  }
+}

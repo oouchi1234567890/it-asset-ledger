@@ -1,0 +1,17 @@
+{
+  "name": "it-asset-ledger-local-demo",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_id": "00000000-0000-4000-8000-000000000001",
+      "database_name": "oshin-it-assets-local",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "assets": {
+    "not_found_handling": "single-page-application"
+  },
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-09",
+  "$schema": "./node_modules/wrangler/config-schema.json"
+}
