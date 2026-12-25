@@ -86,8 +86,6 @@ Data is stored in the local D1 database. Deploying to an external cloud or subsc
 - Node.js and npm (Node.js 22.23.4 was used in the original development environment)
 - A web browser
 
-This is a private repository. Access permission is required to obtain the source code.
-
 ### Step 1: Get the source code
 
 ```bash
