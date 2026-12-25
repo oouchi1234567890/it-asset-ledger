@@ -1,5 +1,7 @@
 # IT Asset Ledger | IT資産管理台帳
 
+**日本語** | [English](README_EN.md)
+
 IT資産、ソフトウェアライセンス、契約期限、ライセンスの過不足と費用を一元管理・可視化するWebアプリケーションです。
 
 React・TypeScript・Cloudflare D1を使用した、ローカル検証用のプロトタイプです。
@@ -153,7 +155,8 @@ it-asset-ledger/
 ├── public/              # 静的ファイル
 ├── package.json         # 依存関係と実行コマンド
 ├── wrangler.jsonc       # ローカルWorkers/D1の設定
-└── README.md            # この説明書
+├── README.md            # 日本語版の説明書
+└── README_EN.md         # 英語版の説明書
 ```
 
 ## 8. 開発状況と今後の課題
