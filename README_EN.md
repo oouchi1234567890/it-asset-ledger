@@ -10,6 +10,53 @@ This is a prototype for local evaluation, built with React, TypeScript, and Clou
 >
 > The configuration is not intended for production use or cloud deployment. Please use fictional data only. Do not enter actual company information, contract information, personal data, or license keys.
 
+## Screen examples
+
+The **Oshin Assets D1 development build** uses a top navigation bar and a light blue background. Desktop users can compare contracts in a table. On a narrow screen, each contract appears as a separate card.
+
+[License list](#license-list) · [Management overview](#management-overview) · [Registration](#registration) · [Mobile view](#mobile-view)
+
+> These screenshots show fictional data in the Japanese development build. Menu names and layouts may differ from the code in this repository. A fresh installation starts without these records.
+
+### License list
+
+Open **Licenses → All Licenses** to compare purchased quantities, calculated holdings, and verification status.
+
+![Japanese license list showing 30 matching contracts, with 28 verified and 2 needing review](docs/screenshots/Oshin-D1-licenses.png)
+
+- **Find a contract.** Search by product, manufacturer, or management ID, then narrow the results by state and contract type. The three counts above the table reflect the current filters.
+- **Read the status indicators.** The first Windows 11 contract is active, but its holdings have yet to be calculated. The amber badge flags the record for review. The green dot indicates that the contract is active.
+- **Open a record.** Select the blue management ID or the arrow at the end of a row. The example shows the first 10 of 30 matches.
+
+### Management overview
+
+Open **License Management** to see holdings on the selected date and a 12-month summary of shortages, surplus, and estimated costs.
+
+![Japanese management overview with three holdings cards and a summary of shortages, surplus, and costs](docs/screenshots/Oshin-D1-overview.png)
+
+- **Read each metric separately.** The example shows 16 cores, 55 NUP, 55 Processor units, and 80 users. The quantities stay separate because the licensing metrics differ.
+- **Choose a category.** The first card opens the holdings list. The second opens perpetual contracts. The subscription card takes you to contract and subscription management.
+- **Review the evidence.** The arrow above the cost summary opens a product breakdown of potential purchases and surplus.
+
+### Registration
+
+Choose **+ New** in the upper right of the license list to record a purchase. You can register a contract before assigning it to a device or user.
+
+![Japanese registration form showing sample buttons, the automatic management ID, and required manufacturer and product fields](docs/screenshots/Oshin-D1-registration.png)
+
+1. Enter the manufacturer, product name, and contract type. An asterisk marks required fields. The application assigns the management ID when you save.
+2. Review quantities, purchase units, contract dates, usage terms, and management information. The sample buttons at the top let you try configurations such as SQL Server.
+3. For an Office suite, check the order before entering separate licenses for included applications such as Excel or Word. This avoids double counting.
+
+### Mobile view
+
+At **390 pixels wide**, the same contracts appear as cards below the search and filter controls.
+
+![Japanese mobile license list showing filters and the Windows 11 card with quantities, status, and last update](docs/screenshots/Oshin-D1-mobile.png)
+
+- Open the menu at the top left to switch ledgers, or use the button at the top right to register a purchase.
+- Each card lists the management ID, quantities, verification status, contract state, and last update vertically. Tap the arrow in the upper right of the card to open the record.
+
 ## 1. Project goals
 
 Managing IT assets requires keeping track of many different types of information, including PCs, servers, software purchase agreements, and cloud service subscriptions.
@@ -151,6 +198,7 @@ it-asset-ledger/
 ├── worker/              # API and back-end logic
 ├── migrations/          # Local database schema and migration history
 ├── public/              # Static files
+├── docs/screenshots/    # Screenshots used in both READMEs
 ├── package.json         # Dependencies and commands
 ├── wrangler.jsonc       # Local Workers/D1 configuration
 ├── README.md            # Japanese documentation
@@ -159,16 +207,16 @@ it-asset-ledger/
 
 ## 8. Development status and remaining work
 
-The following was verified in the original development version as of October 27, 2026:
+On December 26, 2026, we checked the updated design in the D1 development environment.
 
-- A consistent design was applied to 19 screen routes.
-- Type checking, the build, and 323 automated tests passed.
+- We checked 494 layout combinations across 19 screens, Japanese and English, and 13 viewport widths from 320 to 1,920 pixels.
+- We tested search, filters, pagination, record details, and language switching at desktop and mobile widths.
+- Type checking, the build, and all 323 automated tests passed.
 
 This GitHub version is an evaluation copy that excludes personal information and local databases. The results above refer to the original development version. A fresh clone of this repository has not yet been independently retested. The original test files are not included in this repository.
 
 Remaining work:
 
-- Verify Japanese and English layouts and interactions on desktop and mobile devices.
 - Verify Google account authentication, Cloudflare Access, and MFA in an actual environment.
 - Explore methods for retrieving and integrating cloud billing information.
 - Improve the accuracy of license assessments based on actual agreements and licensing terms.
