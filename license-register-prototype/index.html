@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>保有ライセンス登録 | IT資産管理台帳 試作</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pc-registration.css">
+  <script src="logic.js" defer></script>
+  <script src="storage.js" defer></script>
+  <script src="allocation-logic.js" defer></script>
+  <script src="renewal-logic.js" defer></script>
+  <script src="simulation-logic.js" defer></script>
+  <script src="pc-logic.js" defer></script>
+  <script src="pc-registration.js" defer></script>
+  <script src="data-management.js" defer></script>
+  <script src="csv-import.js" defer></script>
+  <script src="license-edit.js" defer></script>
+  <script src="list-query.js" defer></script>
+  <script src="activity-log.js" defer></script>
+  <script src="sky-ui.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-screen="register">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="sky-pc" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
+    <symbol id="sky-receipt" viewBox="0 0 24 24"><path d="M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2zM9 10h6m-6 4h5"/></symbol>
+    <symbol id="sky-user" viewBox="0 0 24 24"><path d="M16 7.5a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-1.6A5.4 5.4 0 0 1 9.4 14h5.2a5.4 5.4 0 0 1 5.4 5.4V21"/></symbol>
+    <symbol id="sky-order" viewBox="0 0 24 24"><path d="M7 20V4m-4 4 4-4 4 4m6-4v16m4-4-4 4-4-4"/></symbol>
+    <symbol id="sky-search" viewBox="0 0 24 24"><path d="M17.1 10a7.3 7.3 0 1 1-14.6 0 7.3 7.3 0 1 1 14.6 0ZM15.4 15.4 21 21"/></symbol>
+    <symbol id="sky-filter" viewBox="0 0 24 24"><path d="M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m8 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></symbol>
+    <symbol id="sky-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="sky-back" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+    <symbol id="sky-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="sky-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="sky-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+    <symbol id="sky-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="sky-info" viewBox="0 0 24 24"><path d="M21.2 12a9.2 9.2 0 1 1-18.4 0 9.2 9.2 0 0 1 18.4 0ZM12 10v6m0-9v.12"/></symbol>
+    <symbol id="sky-ok" viewBox="0 0 24 24"><path d="M21.2 12a9.2 9.2 0 1 1-18.4 0 9.2 9.2 0 0 1 18.4 0ZM8 12l2.7 2.7 5.5-5.5"/></symbol>
+    <symbol id="sky-clock" viewBox="0 0 24 24"><path d="M21.2 12a9.2 9.2 0 1 1-18.4 0 9.2 9.2 0 0 1 18.4 0ZM12 6.6V12l3.5 2"/></symbol>
+    <symbol id="sky-calendar" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM3 10h18M7 3v4M17 3v4M8 15l2.5 2.5L16 13"/></symbol>
+    <symbol id="sky-stack" viewBox="0 0 24 24"><path d="m12 2 10 5.3-10 5.3L2 7.3 12 2ZM2.5 12l9.5 5 9.5-5M2.5 16.6l9.5 5 9.5-5"/></symbol>
+    <symbol id="sky-server" viewBox="0 0 24 24"><path d="M4 3h16q1.5 0 1.5 1.5v5Q21.5 11 20 11H4q-1.5 0-1.5-1.5v-5Q2.5 3 4 3ZM4 13h16q1.5 0 1.5 1.5v5Q21.5 21 20 21H4q-1.5 0-1.5-1.5v-5Q2.5 13 4 13ZM6 7h1M6 17h1"/></symbol>
+    <symbol id="sky-alloc" viewBox="0 0 24 24"><path d="M9.5 2.5h5v5h-5zM2 16.5h6v5H2zM16 16.5h6v5h-6zM12 8v4M5 16v-4h14v4"/></symbol>
+    <symbol id="sky-graph" viewBox="0 0 24 24"><path d="M3 3v17h18M6 14l5-6 4 3 6-7m-5 0h5v5"/></symbol>
+    <symbol id="sky-hist" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3.5 2.3"/></symbol>
+    <symbol id="sky-db" viewBox="0 0 24 24"><path d="M21 5.7c0 4.6-18 4.6-18 0s18-4.6 18 0Zm0 0v12.6c0 4.6-18 4.6-18 0V5.7M3 12c0 4.6 18 4.6 18 0"/></symbol>
+    <symbol id="sky-edit" viewBox="0 0 24 24"><path d="m15 5 4 4M4 16 17 3a2 2 0 0 1 3 0l1 1q1.3 1.4 0 2.8L8 20l-5 1z"/></symbol>
+    <symbol id="sky-book" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H4V2zM14 2v6h6M8 12h8M8 16h6"/></symbol>
+    <symbol id="sky-secure" viewBox="0 0 24 24"><path d="M12 2c3 2 6 3 9 3v6c0 5-4 9-9 11-5-2-9-6-9-11V5c3 0 6-1 9-3ZM8 12l3 3 5-6"/></symbol>
+    <symbol id="sky-x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  </svg>
+  <div class="app-shell">
+    <header class="topbar">
+      <button id="menuButton" class="menu-button" type="button" aria-label="メニューを開閉" aria-expanded="false" aria-controls="appNav"><svg class="icon" aria-hidden="true"><use href="#sky-menu"></use></svg></button>
+      <div class="brand-block">
+        <h1 class="brand"><svg viewBox="0 0 36 36" class="brandicon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.8"><ellipse transform="rotate(38 15 16)" cx="15" cy="16" rx="10" ry="13.7"/><ellipse transform="rotate(38 21 20)" cx="21" cy="20" rx="10" ry="13.7"/></svg>Oshin Assets<span class="sr-only"> IT資産管理台帳</span></h1>
+        <span class="demo-note">実データ投入不可</span>
+      </div>
+      <nav class="sidebar" id="appNav" aria-label="メインナビゲーション">
+        <button class="nav-item" type="button" data-view="renewal"><svg class="icon" aria-hidden="true"><use href="#sky-calendar"></use></svg>契約・更新</button>
+        <div class="holdings-nav">
+          <button class="nav-item active" type="button" id="holdingsToggle" aria-controls="holdingsLinks" aria-expanded="false">保有・契約 <svg class="icon" aria-hidden="true"><use href="#sky-down"></use></svg></button>
+          <div id="holdingsLinks" hidden>
+            <span>登録・購入</span>
+            <button class="nav-item" type="button" data-view="pc-register"><svg class="icon" aria-hidden="true"><use href="#sky-pc"></use></svg>PC追加</button>
+            <button class="nav-item active" type="button" data-view="new-license" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#sky-receipt"></use></svg>ソフトウェアライセンス購入</button>
+            <button class="nav-item" type="button" data-view="pc-software"><svg class="icon" aria-hidden="true"><use href="#sky-alloc"></use></svg>登録済みPCにソフトを追加</button>
+            <span>台帳一覧</span>
+            <button class="nav-item" type="button" data-view="pc-list"><svg class="icon" aria-hidden="true"><use href="#sky-stack"></use></svg>PC一覧</button>
+            <button class="nav-item" type="button" data-view="register"><svg class="icon" aria-hidden="true"><use href="#sky-stack"></use></svg>すべてのライセンス</button>
+          </div>
+        </div>
+        <button class="nav-item" type="button" data-view="server"><svg class="icon" aria-hidden="true"><use href="#sky-server"></use></svg>サーバー</button>
+        <button class="nav-item" type="button" data-view="allocation"><svg class="icon" aria-hidden="true"><use href="#sky-alloc"></use></svg>割当・計算</button>
+        <div class="more-nav">
+          <button id="moreButton" type="button" aria-controls="moreLinks" aria-expanded="false">その他 <svg class="icon" aria-hidden="true"><use href="#sky-down"></use></svg></button>
+          <div id="moreLinks">
+            <button class="nav-item" type="button" data-view="simulation"><svg class="icon" aria-hidden="true"><use href="#sky-graph"></use></svg>増設シミュレーション</button>
+            <button class="nav-item" type="button" data-view="history"><svg class="icon" aria-hidden="true"><use href="#sky-hist"></use></svg>操作履歴</button>
+            <button class="nav-item" type="button" data-view="data"><svg class="icon" aria-hidden="true"><use href="#sky-db"></use></svg>データ管理</button>
+            <button class="nav-item" type="button" disabled>概要<span class="soon">準備中</span></button>
+          </div>
+        </div>
+      </nav>
+      <div class="top-actions">
+        <button id="newButton" class="button primary" type="button"><svg class="icon" aria-hidden="true"><use href="#sky-plus"></use></svg>新規登録</button>
+        <button id="backToList" class="button secondary" type="button"><svg class="icon" aria-hidden="true"><use href="#sky-back"></use></svg>一覧へ戻る</button>
+        <details class="profile">
+          <summary aria-label="デモ利用者・試作環境の注意事項"><svg class="icon" aria-hidden="true"><use href="#sky-user"></use></svg></summary>
+          <div class="profile-content">
+            <strong>デモ利用者</strong>
+            <p>実データ投入不可・ローカル試作</p>
+            <p>サーバーDBや本物のログインはありません。入力はこのブラウザの localStorage のみに保存され、消去される可能性があります。</p>
+            <p>購入契約単位の保有とサーバー割当は別レコードで管理します。</p>
+          </div>
+        </details>
+      </div>
+    </header>
+    <div class="workspace">
+      <main id="main" tabindex="-1">
+
+        <section id="pcView" class="view pc-reg" aria-labelledby="pcTitle" hidden></section>
+        <section id="registerView" class="view" aria-labelledby="registerTitle">
+          <div class="page-heading">
+
+            <div><p class="eyebrow" id="registerPath">保有・契約　/　購入登録</p><h2 id="registerTitle">ソフトウェアライセンス購入</h2><p id="registerIntro">PCや利用者を指定せず、購入したライセンスを台帳に登録します。割当は後から行えます。</p></div>
+            <div class="collage" aria-hidden="true"><i class="racks"></i><i class="tree"></i><i class="portrait"></i></div>
+          </div>
+
+          <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+          <div id="errorSummary" class="error-summary" role="alert" tabindex="-1" hidden><strong>入力内容を確認してください</strong><ul></ul></div>
+
+          <form id="licenseForm" novalidate>
+            <div class="section-tabs" role="tablist" aria-label="ライセンス登録項目">
+              <button type="button" id="tab-basic" role="tab" aria-selected="true" aria-controls="panel-basic" tabindex="0"><span>01</span>基本情報</button>
+              <button type="button" id="tab-quantity" role="tab" aria-selected="false" aria-controls="panel-quantity" tabindex="-1"><span>02</span>数量</button>
+              <button type="button" id="tab-purchase" role="tab" aria-selected="false" aria-controls="panel-purchase" tabindex="-1"><span>03</span>購入契約</button>
+              <button type="button" id="tab-terms" role="tab" aria-selected="false" aria-controls="panel-terms" tabindex="-1"><span>04</span>利用条件</button>
+              <button type="button" id="tab-admin" role="tab" aria-selected="false" aria-controls="panel-admin" tabindex="-1"><span>05</span>管理</button>
+            </div>
+            <div class="form-tools">
+              <span class="required-key"><span aria-hidden="true">＊</span> 必須項目</span>
+              <button id="sampleButton" class="button secondary" type="button">サンプル入力</button>
+            </div>
+            <section class="form-card" role="tabpanel" id="panel-basic" aria-labelledby="tab-basic">
+              <div class="card-heading"><span class="step">1</span><div><h3 id="basicHeading">基本情報</h3><p>対象製品と契約区分</p></div></div>
+              <div class="form-grid">
+                <div class="pc-presets" id="pcPresets">
+                  <span>購入契約のサンプル入力</span>
+                  <button type="button" data-preset="device">Office 端末単位</button>
+                  <button type="button" data-preset="fixed">Office OEM</button>
+                  <button type="button" data-preset="reference">Microsoft 365 会社一括</button>
+                </div>
+                <div class="field"><label for="managementId">管理番号</label><input id="managementId" value="仮登録時に自動発行" readonly aria-describedby="managementHint"></div>
+                <div class="field required"><label for="manufacturer">メーカー</label><input id="manufacturer" name="manufacturer" autocomplete="organization" required><span class="field-error" id="manufacturerError"></span></div>
+                <div class="field required"><label for="productName">製品名</label><input id="productName" name="productName" required><span class="field-error" id="productNameError"></span></div>
+                <div class="field"><label for="version">バージョン</label><div class="input-with-action"><input id="version" name="version"><button class="text-button" type="button" data-fill="version" data-value="不明">不明</button></div></div>
+                <div class="field"><label for="edition">エディション / プラン</label><div class="input-with-action"><input id="edition" name="edition"><button class="text-button" type="button" data-fill="edition" data-value="不明">不明</button><button class="text-button" type="button" data-fill="edition" data-value="該当なし">該当なし</button></div></div>
+                <div class="field required"><label for="contractType">契約区分</label><select id="contractType" name="contractType" required><option value="">選択してください</option><option>永続</option><option>サブスクリプション</option><option>不明</option></select><span class="field-error" id="contractTypeError"></span></div>
+              </div>
+              <small class="field-hint" id="managementHint"><svg class="icon" aria-hidden="true"><use href="#sky-info"></use></svg>管理番号は発行後に変更できません。サーバーへの割当は別画面で行います。</small>
+            </section>
+
+            <section class="form-card" role="tabpanel" id="panel-quantity" aria-labelledby="tab-quantity">
+              <div class="card-heading"><span class="step">2</span><div><h3 id="quantityHeading">数量</h3><p>購入単位と算定単位を分けて管理</p></div></div>
+              <div class="form-grid">
+                <div class="field pc-wide"><label for="pcMode">PCへの割当方式</label>
+                  <select id="pcMode" name="pcMode"><option value="">指定なし（従来の製品設定を使用）</option><option value="device">端末単位（1台につき1件）</option><option value="fixed">OEM・端末固定（移管不可）</option><option value="reference">ユーザー単位のサブスクリプション（PCは参照のみ）</option></select>
+                  <small>ここでは割当方法だけを指定します。購入を保存しても割当数は増えません。会社一括の契約は1件だけ登録し、後から各PCで同じ契約を選びます。</small><span class="field-error" id="pcModeError"></span>
+                </div>
+                <div class="field required"><label for="purchaseQuantity">購入数量</label><input id="purchaseQuantity" name="purchaseQuantity" type="number" min="1" step="1" inputmode="numeric" required><span class="field-error" id="purchaseQuantityError"></span></div>
+                <div class="field required"><label for="purchaseUnit">購入単位</label><select id="purchaseUnit" name="purchaseUnit" required><option value="">選択してください</option><option>ライセンス</option><option>2コアパック</option><option>ユーザー</option><option>端末</option><option>サーバー</option><option>その他</option></select><span class="field-error" id="purchaseUnitError"></span></div>
+                <div class="field"><label for="conversionFactor">換算係数</label><input id="conversionFactor" name="conversionFactor" readonly aria-describedby="factorHint"><small id="factorHint">確認済み製品設定が一致した場合のみ自動入力します。</small></div>
+                <div class="field required"><label for="calculationUnit">算定単位</label><select id="calculationUnit" name="calculationUnit" required><option value="">選択してください</option><option>コア</option><option>ユーザー</option><option>端末</option><option>サーバー</option><option>その他</option></select><span class="field-error" id="calculationUnitError"></span></div>
+                <div class="metric-panel"><span>保有ライセンス数（自動）</span><strong id="calculatedLicenses">未算定</strong><small id="calculationExplanation">換算係数が確認できると算定します。未算定は 0 ではありません。</small></div>
+              </div>
+              <div class="info-callout"><strong>この試作の確認済み換算</strong> Microsoft / SQL Server 2025 / Standard の2コアパックは1パックを2コアとして換算します。PC向けに割当方式を指定した契約は、購入単位と算定単位を揃えて1対1で換算します。</div>
+            </section>
+
+            <section class="form-card" role="tabpanel" id="panel-purchase" aria-labelledby="tab-purchase">
+              <div class="card-heading"><span class="step">3</span><div><h3 id="purchaseHeading">購入契約</h3><p>注文・期間・更新情報</p></div></div>
+              <div class="form-grid">
+                <div class="field"><label for="contractNumber">正式契約 / 注文番号（任意）</label><input id="contractNumber" name="contractNumber"><small>仮登録では未入力でも保存できます。</small></div>
+                <div class="field"><label for="vendor">購入先</label><input id="vendor" name="vendor"></div>
+                <div class="field"><label for="purchaseDate">購入日</label><input id="purchaseDate" name="purchaseDate" type="date"></div>
+                <div class="field"><label for="startDate">開始日</label><input id="startDate" name="startDate" type="date"></div>
+                <div class="field"><label for="endDate">終了日</label><input id="endDate" name="endDate" type="date"><span class="field-error" id="endDateError"></span></div>
+                <div class="field"><label for="renewal">更新</label><select id="renewal" name="renewal"><option value="">選択してください</option><option>あり</option><option>なし</option><option>不明</option><option>該当なし</option></select></div>
+                <div class="field"><label for="nextRenewalDate">次回更新日</label><input id="nextRenewalDate" name="nextRenewalDate" type="date"></div>
+                <div class="field"><label for="cancellationDeadline">解約通知期限</label><input id="cancellationDeadline" name="cancellationDeadline" type="date"></div>
+              </div>
+            </section>
+
+            <section class="form-card" role="tabpanel" id="panel-terms" aria-labelledby="tab-terms">
+              <div class="card-heading"><span class="step">4</span><div><h3 id="termsHeading">利用条件</h3><p>根拠と確認状態</p></div></div>
+              <div class="form-grid">
+                <div class="field required"><label for="ownerOrganization">保有組織</label><input id="ownerOrganization" name="ownerOrganization" value="サンプル商事株式会社" required><span class="field-error" id="ownerOrganizationError"></span></div>
+                <div class="field required"><label for="environment">利用可能製品版・環境</label><input id="environment" name="environment" placeholder="例：オンプレミス / SQL Server 2025"><span class="field-error" id="environmentError"></span></div>
+                <div class="field full required"><label for="evidenceReference">根拠参照先</label><input id="evidenceReference" name="evidenceReference" placeholder="例：架空注文書 ORD-DEMO-001、または URL"><small>文字列として保存するだけで、URLへの自動アクセスはしません。</small><span class="field-error" id="evidenceReferenceError"></span></div>
+                <fieldset class="field full status-choice"><legend>確認状態</legend><label><input type="radio" name="verificationStatus" value="要確認" checked> 要確認</label><label><input type="radio" name="verificationStatus" value="確認済み"> 確認済み</label></fieldset>
+                <div class="field full"><label for="unconfirmedNotes">未確認事項備考</label><textarea id="unconfirmedNotes" name="unconfirmedNotes" rows="3" placeholder="不明点や追加確認が必要な事項"></textarea></div>
+                <div class="field"><label for="verifiedBy">確認者</label><input id="verifiedBy" name="verifiedBy" readonly></div>
+                <div class="field"><label for="verifiedAt">確認日時</label><input id="verifiedAt" name="verifiedAt" readonly></div>
+              </div>
+              <div class="warning-callout"><strong>確認済みの意味</strong> デモ利用者本人が入力内容と根拠を確認した状態です。契約・法令への適合を保証するものではありません。要確認の保有数は有効保有数へ充当しません。</div>
+            </section>
+
+            <section class="form-card" role="tabpanel" id="panel-admin" aria-labelledby="tab-admin">
+              <div class="card-heading"><span class="step">5</span><div><h3 id="adminHeading">管理</h3><p>担当と台帳状態</p></div></div>
+              <div class="form-grid">
+                <div class="field"><label for="manager">担当者</label><input id="manager" name="manager" value="デモ利用者" readonly></div>
+                <div class="field"><label for="department">部署</label><input id="department" name="department" value="情報システム部"></div>
+                <div class="field"><label for="updatedAt">登録・更新日時</label><input id="updatedAt" name="updatedAt" value="保存時に自動記録" readonly></div>
+                <div class="field required"><label for="recordStatus">状態</label><select id="recordStatus" name="recordStatus" required><option>有効</option><option>終了</option><option>取消</option></select></div>
+              </div>
+            </section>
+
+            <section id="editImpactPreview" class="impact-preview" aria-labelledby="editImpactTitle" hidden>
+              <h3 id="editImpactTitle">適格性が下がる変更の影響確認</h3>
+              <p id="editImpactSummary">この変更により有効割当の判定が変わる可能性があります。</p>
+              <ul id="editImpactServers"></ul>
+              <label class="confirm-check"><input id="editImpactConfirm" type="checkbox"> 対象サーバーと有効割当数の変化を確認しました。割当記録を解除・数量変更せず、失効・対象外の履歴として残すことを理解しました。</label>
+              <button id="confirmImpactedEdit" class="button danger-button" type="button" disabled>影響を確認して保存</button>
+            </section>
+
+            <div class="form-actions">
+              <button id="cancelButton" class="button ghost" type="button">キャンセル</button>
+              <div><button id="draftButton" class="button secondary" type="button">仮登録</button><button id="confirmButton" class="button primary" type="button">確認して登録</button></div>
+            </div>
+          </form>
+        </section>
+
+        <section id="listView" class="view" aria-labelledby="listTitle" hidden>
+          <div class="page-heading inventory">
+            <div>
+              <p class="eyebrow">LICENSE INVENTORY</p>
+              <h2 id="listTitle">保有ライセンス</h2>
+              <div class="summary-grid">
+                <article><span>保存件数</span><div><strong id="totalCount">0</strong>件</div></article>
+                <article><span>有効保有数</span><div><strong id="effectiveCount">—</strong><span id="effectiveUnit"></span></div></article>
+                <article><span>要確認</span><div><strong id="pendingCount">0</strong>件</div></article>
+              </div>
+            </div>
+            <div class="collage" aria-hidden="true"><i class="racks"></i><i class="tree"></i><i class="portrait"></i></div>
+          </div>
+          <div class="table-card license-list">
+            <div class="table-header list-tools">
+              <h3>契約一覧</h3>
+              <label class="search-box"><svg class="icon" aria-hidden="true"><use href="#sky-search"></use></svg><span class="sr-only">テキスト検索</span><input id="listSearch" type="search" placeholder="製品名・管理番号などで検索" aria-description="管理番号、メーカー、製品、版、契約番号、担当者など"></label>
+              <button type="button" id="filterToggle" class="button secondary" aria-expanded="false" aria-controls="licenseFilters"><svg class="icon" aria-hidden="true"><use href="#sky-filter"></use></svg>絞り込み<span id="filterCount"></span></button>
+              <label class="sort-box"><svg class="icon" aria-hidden="true"><use href="#sky-order"></use></svg><span id="sortCaption">更新日順</span><svg class="icon" aria-hidden="true"><use href="#sky-down"></use></svg><select aria-label="並び順" id="listSort"><option value="updated-desc">更新日時の新しい順</option><option value="updated-asc">更新日時の古い順</option><option value="product-asc">製品名順</option><option value="manufacturer-asc">メーカー順</option><option value="id-asc">管理番号順</option></select></label>
+            </div>
+            <section id="licenseFilters" aria-label="保有ライセンスの絞り込み" hidden>
+              <div class="field"><label for="listVerification">確認状態</label><select id="listVerification"><option value="">すべて</option><option>要確認</option><option>確認済み</option></select></div>
+            <div class="field"><label for="listStatus">台帳状態</label><select id="listStatus"><option value="">すべて</option><option>有効</option><option>終了</option><option>取消</option></select></div>
+            <div class="field"><label for="listContractType">契約区分</label><select id="listContractType"><option value="">すべて</option><option>永続</option><option>サブスクリプション</option><option>不明</option></select></div>
+            <div class="field"><label for="listCalculation">算定状態</label><select id="listCalculation"><option value="">すべて</option><option value="computed">算定済み</option><option value="uncomputed">未算定</option></select></div>
+              <button id="clearListFilters" class="button secondary" type="button">検索条件をクリア</button>
+            </section>
+            <div id="recordsTableWrap" class="table-scroll"><table aria-label="保有ライセンス一覧">
+              <thead><tr><th>製品名</th><th>管理番号</th><th>購入数量</th><th>保有数</th><th>確認状態</th><th>台帳状態</th><th>操作</th></tr></thead>
+              <tbody id="recordsBody"></tbody>
+            </table></div>
+            <div id="emptyState" class="empty-state"><strong>まだ保存データがありません</strong><p>「新規登録」からサンプルを登録できます。</p></div>
+            <div id="filteredEmptyState" class="empty-state" hidden><strong>条件に一致するデータがありません</strong><p>検索語または絞り込み条件を変更してください。</p></div>
+            <div id="listPagination" class="pagination" hidden><button id="listPrevPage" class="button secondary" type="button">前へ</button><span id="listPageLabel">1 / 1ページ</span><button id="listNextPage" class="button secondary" type="button">次へ</button></div>
+          </div>
+          <div class="list-footer"><strong id="listMatchCount" aria-live="polite">0 / 0件</strong>
+            <details><summary>集計と検索について</summary><p>有効保有数は、確認済み・算定済みで有効な契約だけを対象としています（単位別集計前）。要確認の件数から追加購入の必要性は断定しません。</p><p>検索・絞り込み・ソート・ページ移動は保存データを変更しません。データ管理のCSV出力は全件が対象です。</p></details>
+            <button id="clearDemoButton" class="text-button danger" type="button">試作データを全消去</button>
+          </div>
+        </section>
+
+        <section id="detailView" class="view" aria-labelledby="detailTitle" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">LICENSE DETAILS</p><h2>ライセンス詳細</h2></div>
+            <div class="collage" aria-hidden="true"><i class="racks"></i><i class="tree"></i><i class="portrait"></i></div>
+          </div>
+          <div id="detailContent"></div>
+        </section>
+
+        <section id="serverView" class="view" aria-labelledby="serverTitle" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">PHYSICAL SERVERS</p><h2 id="serverTitle">物理サーバー登録</h2><p>SQL Server 2025 Standardをオンプレミス物理OSで利用する初回対応です。</p><button id="sampleServerButton" class="button secondary" type="button">12コア例を入力</button></div>
+            <div class="collage" aria-hidden="true"><i class="racks"></i><i class="tree"></i><i class="portrait"></i></div>
+          </div>
+          <div id="serverNotice" class="notice" role="status" aria-live="polite" hidden></div>
+          <div id="serverErrorSummary" class="error-summary" role="alert" tabindex="-1" hidden><strong>入力内容を確認してください</strong><ul></ul></div>
+          <form id="serverForm" class="form-card" novalidate>
+            <div class="card-heading"><span class="step">S</span><div><h3>サーバー構成</h3><p>保存後のIDは不変です。構成変更時は必要数を再計算します。</p></div></div>
+            <div class="form-grid">
+              <div class="field"><label for="serverId">サーバーID</label><input id="serverId" value="保存時に自動発行" readonly></div>
+              <div class="field required"><label for="serverName">サーバー名</label><input id="serverName" autocomplete="off"><span class="field-error" id="serverNameError"></span></div>
+              <div class="field required"><label for="serverOrganization">保有組織</label><input id="serverOrganization" value="サンプル商事株式会社"><span class="field-error" id="serverOrganizationError"></span></div>
+              <div class="field required"><label for="physicalCpuCount">物理CPU数</label><input id="physicalCpuCount" type="number" min="1" max="16" step="1" value="2"><span class="field-error" id="physicalCpuCountError"></span></div>
+              <div id="cpuCoreFields" class="field full cpu-grid" aria-label="各CPUの物理コア数"></div>
+            </div>
+            <div class="info-callout"><strong>対象範囲</strong> SQL Server 2025 Standard / オンプレミス / 物理OS / コア単位のみ。必要数は各CPUごとに max（物理コア数, 4）を合計します。VM、HA、DR、他製品は非対応・要確認です。</div>
+            <div class="form-actions"><span></span><div><button id="resetServerButton" class="button ghost" type="button">入力をリセット</button><button id="saveServerButton" class="button primary" type="submit">サーバーを保存</button></div></div>
+          </form>
+          <div class="table-card"><div class="table-header"><h3>登録済みサーバー</h3><span class="subtle">登録済みデータは自動削除しません</span></div><div class="table-scroll"><table><thead><tr><th>ID / 名前</th><th>物理構成</th><th>必要数</th><th>更新日時</th><th>操作</th></tr></thead><tbody id="serversBody"></tbody></table></div><div id="serversEmpty" class="empty-state"><strong>サーバーが未登録です</strong><p>上のフォームから物理構成を登録してください。</p></div></div>
+        </section>
+
+        <section id="allocationView" class="view" aria-labelledby="allocationTitle" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">LICENSE ALLOCATION</p><h2 id="allocationTitle">ライセンス割当と不足確認</h2><p>確認済みの適用可能権利だけを、保有契約レコード単位で割り当てます。</p><button id="sampleScenarioButton" class="button secondary" type="button">不足例を追加</button></div>
+            <div class="collage" aria-hidden="true"><i class="racks"></i><i class="tree"></i><i class="portrait"></i></div>
+          </div>
+          <div id="allocationNotice" class="notice" role="status" aria-live="polite" hidden></div>
+          <div class="form-card compact-card"><div class="field"><label for="allocationServer">確認するサーバー</label><select id="allocationServer"><option value="">サーバーを選択してください</option></select></div></div>
+          <div id="allocationDashboard" hidden>
+            <div class="metrics-five">
+              <article class="summary-card"><span>必要数</span><strong id="metricRequired">—</strong><small>算定単位：コア</small></article>
+              <article class="summary-card"><span>割当済み有効数</span><strong id="metricAssigned">—</strong><small>失効割当を除外</small></article>
+              <article class="summary-card"><span>割当不足</span><strong id="metricShortfall">—</strong><small>max（必要－有効割当, 0）</small></article>
+              <article class="summary-card"><span>適用可能な未割当</span><strong id="metricAvailable">—</strong><small>共有プールの現在値</small></article>
+              <article class="summary-card emphasis"><span id="metricPurchaseLabel">追加購入必要</span><strong id="metricPurchase">—</strong><small id="metricPackHint">2コアパック換算</small></article>
+            </div>
+            <div id="provisionalWarning" class="warning-callout" hidden><strong>暫定値です</strong> 関連する未確認・対象外の保有があります。表示は確認済み分での暫定不足で、購入必要を断定するものではありません。</div>
+            <form id="allocationForm" class="form-card" novalidate>
+              <div class="card-heading"><span class="step">A</span><div><h3>保有ライセンスを割り当てる</h3><p>選択時点の最新保存状態で上限を再検証します。</p></div></div>
+              <div class="form-grid">
+                <div class="field required"><label for="allocationLicense">適用可能な保有契約</label><select id="allocationLicense"><option value="">選択してください</option></select><small id="allocationLicenseHint">確認済み・有効・期間内・同一組織・同一製品版・同一単位のみ表示します。</small></div>
+                <div class="field required"><label for="allocationQuantity">割当数（コア）</label><input id="allocationQuantity" type="number" min="1" step="1"><span class="field-error" id="allocationQuantityError"></span></div>
+              </div>
+              <div class="form-actions"><span></span><div><button id="allocateButton" class="button primary" type="submit">割り当てる</button></div></div>
+            </form>
+            <div class="table-card"><div class="table-header"><h3>割当履歴</h3><span class="subtle">解除・期限切れも履歴として残ります</span></div><div class="table-scroll"><table><thead><tr><th>保有契約</th><th>数量</th><th>現在の判定</th><th>登録日時</th><th>操作</th></tr></thead><tbody id="allocationsBody"></tbody></table></div><div id="allocationsEmpty" class="empty-state"><strong>割当がありません</strong></div></div>
+            <aside class="future-note"><strong>読み方</strong><span>適用可能な未割当は全サーバーで共有するプールです。各サーバーの「追加購入必要」を合算して全体不足にはしません。この画面は数量モデルによる参考判定で、契約適合を保証しません。</span></aside>
+          </div>
+          <div id="selectServerEmpty" class="empty-state standalone"><strong>サーバーを選択してください</strong><p>サーバー未登録の場合は、メニューの「サーバー」から登録します。</p></div>
+        </section>
+
+        <section id="simulationView" class="view" aria-labelledby="simulationTitle" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">SERVER SIMULATION</p><h2 id="simulationTitle">増設シミュレーション</h2><p>保存済み台帳を変更せず、1台分の物理CPU構成を仮入力して比較します。</p><button id="simulationSampleButton" class="button secondary" type="button">12→16コア例を入力</button></div>
+            <div class="collage" aria-hidden="true"><i class="racks"></i><i class="tree"></i><i class="portrait"></i></div>
+          </div>
+          <div class="simulation-banner" role="note"><strong>未保存シミュレーション</strong><span>ここでの入力・計算結果は台帳へ保存されません。既存割当の再配分や、減設で生じる余剰の自動転用も行いません。</span></div>
+          <div id="simulationNotice" class="notice" role="status" aria-live="polite" hidden></div>
+          <div id="simulationErrors" class="error-summary" role="alert" tabindex="-1" hidden><strong>仮入力を確認してください</strong><ul></ul></div>
+          <form id="simulationForm" class="form-card" novalidate>
+            <div class="card-heading"><span class="step">S</span><div><h3>比較条件</h3><p>評価基準日は現状・変更後とも同じAsia/Tokyo日付です。</p></div></div>
+            <div class="form-grid">
+              <div class="field required"><label for="simulationMode">比較方法</label><select id="simulationMode"><option value="existing">既存サーバーの構成変更</option><option value="new">新規サーバー1台の追加</option></select></div>
+              <div id="simulationExistingField" class="field required"><label for="simulationServer">比較元サーバー</label><select id="simulationServer"><option value="">選択してください</option></select></div>
+              <div id="simulationNewNameField" class="field" hidden><label for="simulationName">仮サーバー名</label><input id="simulationName" value="増設候補サーバー"></div>
+              <div id="simulationOrganizationField" class="field" hidden><label for="simulationOrganization">保有組織</label><input id="simulationOrganization" value="サンプル商事株式会社"></div>
+              <div class="field required"><label for="simulationCpuCount">変更後の物理CPU数</label><input id="simulationCpuCount" type="number" min="1" max="16" step="1" value="2"><span class="field-error" id="simulationCpuCountError"></span></div>
+              <div id="simulationCoreFields" class="field full cpu-grid" aria-label="変更後の各CPU物理コア数"></div>
+            </div>
+            <div class="info-callout"><strong>初版の範囲</strong> SQL Server 2025 Standard / オンプレミス物理OS / コア単位 / 1台だけ。VM、HA、DR、別製品・版・契約、複数台同時追加、全体最適化は要確認・対象外です。</div>
+            <div class="form-actions"><button id="cancelSimulationButton" class="button ghost" type="button">キャンセル</button><div><button id="resetSimulationButton" class="button secondary" type="button">仮入力をリセット</button><button id="runSimulationButton" class="button primary" type="submit">比較を計算</button></div></div>
+          </form>
+          <div id="simulationResult" hidden>
+            <div class="comparison-grid">
+              <article class="comparison-card current"><p class="eyebrow">保存済み現状</p><h3 id="currentConfigTitle">—</h3><dl><div><dt>必要数</dt><dd id="simCurrentRequired">—</dd></div><div><dt>対象サーバーの有効割当</dt><dd id="simCurrentAssigned">—</dd></div><div><dt>全体の適用可能未割当</dt><dd id="simCurrentAvailable">—</dd></div><div><dt>追加購入目安</dt><dd id="simCurrentPurchase">—</dd></div></dl></article>
+              <article class="comparison-card proposed"><p class="eyebrow">未保存の変更後</p><h3 id="proposedConfigTitle">—</h3><dl><div><dt>必要数</dt><dd id="simProposedRequired">—</dd></div><div><dt>必要数の増加分</dt><dd id="simIncrease">—</dd></div><div><dt>既存割当を維持した有効数</dt><dd id="simProposedAssigned">—</dd></div><div><dt>追加購入目安</dt><dd id="simProposedPurchase">—</dd></div></dl></article>
+            </div>
+            <div id="simulationProvisional" class="warning-callout" hidden><strong>確認済み分での暫定不足</strong> 関連する未確認・対象外権利があります。購入必要を断定しません。</div>
+            <div class="calculation-trace"><h3>計算根拠</h3><ol id="simulationTrace"></ol></div>
+            <aside class="future-note"><strong>共有プールの扱い</strong><span>他サーバーが使用・予約中の権利は未割当へ戻しません。対象サーバーの現在の有効割当と、全体で本当に未割当の適用可能権利だけを候補にします。この結果から既存割当を自動再配分しません。</span></aside>
+          </div>
+          <div class="example-card"><strong>例</strong><span>必要12コア（2CPU×6）→必要16コア（2CPU×8）。対象の有効割当8、全体の適用可能未割当4なら、現状の購入目安0、変更後4コア（2コアパック×2）。</span></div>
+        </section>
+
+        <section id="historyView" class="view" aria-labelledby="historyTitle" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">ACTIVITY LOG</p><h2 id="historyTitle">操作履歴</h2><p>既存データに記録されている日時と履歴だけを時系列で表示します。</p></div>
+            <div class="collage" aria-hidden="true"><i class="racks"></i><i class="tree"></i><i class="portrait"></i></div>
+          </div>
+          <div class="warning-callout"><strong>監査ログではありません</strong> ブラウザ内試作の操作記録です。改ざん防止、本人性、完全性を保証せず、記録されていない過去操作は補完しません。</div>
+          <section class="form-card compact-card history-tools" aria-label="操作履歴の絞り込み">
+            <div class="field"><label for="historyType">種別</label><select id="historyType"><option value="">すべて</option><option value="registration">登録</option><option value="edit">保有編集・確認</option><option value="contract">契約編集</option><option value="allocation">割当</option><option value="release">割当解除</option><option value="import">CSV取込</option></select></div>
+            <div class="field"><label for="historyTarget">対象ID</label><input id="historyTarget" type="search" placeholder="LIC-、SRV-、IMP- など"></div>
+            <div class="field"><label for="historyFrom">開始日（JST）</label><input id="historyFrom" type="date"></div>
+            <div class="field"><label for="historyTo">終了日（JST）</label><input id="historyTo" type="date"></div>
+            <div class="list-tool-result"><strong id="historyMatchCount">0 / 0件</strong><button id="clearHistoryFilters" class="button secondary" type="button">履歴条件をクリア</button></div>
+          </section>
+          <div class="table-card"><div class="table-header"><h3>統合操作履歴</h3><span class="subtle">日時はJST表示・読み取り専用</span></div><div id="historyTableWrap" class="table-scroll"><table><thead><tr><th>日時</th><th>種別</th><th>対象</th><th>操作者</th><th>摘要・詳細</th></tr></thead><tbody id="activityBody"></tbody></table></div><div id="activityEmpty" class="empty-state" hidden><strong>条件に一致する記録がありません</strong><p>条件を変更するか、記録のある操作を行ってください。</p></div><div id="historyPagination" class="pagination" hidden><button id="historyPrevPage" class="button secondary" type="button">前へ</button><span id="historyPageLabel">1 / 1ページ</span><button id="historyNextPage" class="button secondary" type="button">次へ</button></div></div>
+          <aside class="future-note"><strong>読み取り専用</strong><span>この画面から台帳編集、削除、割当、復元は実行しません。対象が保有管理番号の場合だけ詳細へ移動できます。</span></aside>
+        </section>
+
+        <section id="dataView" class="view" aria-labelledby="dataTitle" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">DATA MANAGEMENT</p><h2 id="dataTitle">データ管理</h2><p>このアプリ専用のブラウザ内データだけを、ローカルファイルとして扱います。</p></div>
+            <div class="collage" aria-hidden="true"><i class="racks"></i><i class="tree"></i><i class="portrait"></i></div>
+          </div>
+          <div id="dataNotice" class="notice" role="status" aria-live="polite" hidden></div>
+          <div id="dataErrors" class="error-summary" role="alert" tabindex="-1" hidden><strong>処理を停止しました</strong><ul></ul></div>
+          <section class="form-card" aria-labelledby="csvHeading">
+            <div class="card-heading"><span class="step">C</span><div><h3 id="csvHeading">用途別CSV出力</h3><p>日本語Excel向けUTF-8 BOM付き・危険な数式開始文字を無効化</p></div></div>
+            <div class="export-grid">
+              <article><h4>保有ライセンス</h4><p>購入数量・購入単位・換算・算定単位・確認状態</p><button id="exportLicensesCsv" class="button secondary" type="button">保有ライセンスCSVを出力</button></article>
+              <article><h4>サーバー・不足</h4><p>基準日・必要数・有効割当・未割当・購入目安</p><button id="exportServersCsv" class="button secondary" type="button">サーバーCSVを出力</button></article>
+              <article><h4>割当履歴</h4><p>サーバー・保有契約・数量・算定単位・現在判定</p><button id="exportAllocationsCsv" class="button secondary" type="button">割当CSVを出力</button></article>
+              <article><h4>契約期限</h4><p>基準日・期限種別・期日・期限区分・確認状態</p><button id="exportRenewalsCsv" class="button secondary" type="button">契約期限CSVを出力</button></article>
+            </div>
+            <div class="warning-callout"><strong>CSVは帳票用・常に全件です</strong> 保有一覧の検索・絞り込み条件とは連動しません。完全バックアップではなく、復元には使えません。異なる算定単位を合算せず、派生値はCSV記載の評価基準日と一緒に確認してください。</div>
+          </section>
+          <section class="form-card" aria-labelledby="importHeading">
+            <div class="card-heading"><span class="step">I</span><div><h3 id="importHeading">保有ライセンスCSV取込</h3><p>公式固定テンプレートだけを、全件要確認・新規追加として取り込み</p></div></div>
+            <div class="import-actions"><button id="downloadImportTemplate" class="button secondary" type="button">取込テンプレートCSVをダウンロード</button><input id="importCsvInput" class="hidden-file" type="file" accept="text/csv,.csv"><label class="button primary file-button" for="importCsvInput">取込CSVを選択</label><span id="importFileName">未選択</span></div>
+            <div class="info-callout"><strong>出力CSVとの違い</strong> 「保有ライセンスCSVを出力」は帳票用で、そのまま取込できません。取込は公式テンプレートの固定23列だけに対応し、管理番号・換算係数・保有数・確認済み状態は受け付けません。</div>
+            <div id="importPreview" class="import-preview" hidden>
+              <div class="import-summary"><div><span>読込行</span><strong id="importTotalCount">0</strong></div><div><span>追加候補</span><strong id="importAddCount">0</strong></div><div><span>重複スキップ</span><strong id="importSkipCount">0</strong></div><div><span>エラー</span><strong id="importErrorCount">0</strong></div></div>
+              <p id="importPreviewMessage" class="section-copy"></p>
+              <div class="table-scroll"><table><thead><tr><th>CSV行</th><th>メーカー / 製品</th><th>版 / エディション</th><th>購入</th><th>算定</th><th>判定</th><th>問題・警告</th></tr></thead><tbody id="importPreviewBody"></tbody></table></div>
+              <div class="warning-callout"><strong>初版の安全方針</strong> 1行でもエラーがあれば全件取り込みません。完全重複はスキップ候補、それ以外は新規IDを発行して「要確認」で追加します。既存行の上書き・削除はありません。</div>
+              <div class="form-actions"><button id="cancelCsvImport" class="button ghost" type="button">CSV取込をキャンセル</button><div><button id="confirmCsvImport" class="button primary" type="button" disabled>確認して取り込む</button></div></div>
+            </div>
+          </section>
+          <section class="form-card" aria-labelledby="backupHeading">
+            <div class="card-heading"><span class="step">B</span><div><h3 id="backupHeading">完全バックアップ</h3><p>保有・サーバー・割当・契約変更・CSV取込・編集履歴をJSONへ保存</p></div></div>
+            <p class="section-copy">シミュレーション仮入力、ログイン情報、他アプリのlocalStorageは含めません。復元前に、まず現在のバックアップをダウンロードしてください。</p>
+            <button id="downloadBackupButton" class="button primary" type="button">完全バックアップJSONをダウンロード</button>
+          </section>
+          <section class="form-card" aria-labelledby="restoreHeading">
+            <div class="card-heading"><span class="step">R</span><div><h3 id="restoreHeading">完全バックアップを復元</h3><p>初版は台帳全体を置換。ファイル選択だけでは変更しません。</p></div></div>
+            <div class="restore-picker"><label class="button secondary file-button" for="restoreFileInput">復元JSONを選択</label><input id="restoreFileInput" type="file" accept="application/json,.json"><span id="restoreFileName">未選択</span><button id="previewUndoButton" class="text-button" type="button">直前退避をプレビュー</button></div>
+            <p class="section-copy">最大2 MiB。schema・型・ID重複・参照・日付・数量・過剰割当を検証し、任意コード、URL、HTMLは実行しません。</p>
+            <div id="restorePreview" class="restore-preview" hidden>
+              <h4>復元プレビュー</h4><p id="restoreSourceLabel">—</p>
+              <div class="preview-counts"><div><span>保有</span><strong id="restoreLicensesDiff">—</strong></div><div><span>サーバー</span><strong id="restoreServersDiff">—</strong></div><div><span>割当</span><strong id="restoreAllocationsDiff">—</strong></div><div><span>変更履歴合計</span><strong id="restoreHistoryDiff">—</strong></div></div>
+              <ul id="restoreWarnings" class="restore-warnings"></ul>
+              <label class="confirm-check"><input id="restoreConfirmCheck" type="checkbox"> 現在の台帳全体が置換されることを理解しました。実行直前の状態は専用退避に保存されます。</label>
+              <div class="restore-actions"><button id="cancelRestoreButton" class="button ghost" type="button">復元をキャンセル</button><button id="executeRestoreButton" class="button danger-button" type="button" disabled>確認して全体を復元</button></div>
+            </div>
+          </section>
+          <aside class="future-note"><strong>安全上の制限</strong><span>通常の削除や自動上書きは行いません。プレビュー後に別タブで台帳が変わった場合は復元を拒否し、再プレビューを求めます。保存容量エラー時は元データを維持します。</span></aside>
+        </section>
+
+        <section id="renewalView" class="view" aria-labelledby="renewalTitle" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">CONTRACT RENEWALS</p><h2 id="renewalTitle">契約・更新期限の確認</h2><p>利用終了日・次回更新日・解約通知期限を、別々の期限イベントとして確認します。</p><button id="sampleRenewalButton" class="button secondary" type="button">更新デモを追加</button></div>
+            <div class="collage" aria-hidden="true"><i class="racks"></i><i class="tree"></i><i class="portrait"></i></div>
+          </div>
+          <div id="renewalNotice" class="notice" role="status" aria-live="polite" hidden></div>
+          <div class="renewal-summary">
+            <article class="summary-card"><span>30日以内の期限イベント</span><strong id="due30Events">0</strong><small id="due30Contracts">対象契約 0件</small></article>
+            <article class="summary-card"><span>期限超過イベント</span><strong id="overdueEvents">0</strong><small>自動更新・解約は実行しません</small></article>
+            <article class="summary-card"><span>日付未確認イベント</span><strong id="unknownDateEvents">0</strong><small>サブスクリプション等の要確認</small></article>
+          </div>
+          <div class="form-card compact-card filter-row">
+            <div class="field"><label for="renewalFilter">期限の絞り込み</label><select id="renewalFilter"><option value="all">すべて</option><option value="overdue">期限超過</option><option value="today">本日</option><option value="within7">7日以内</option><option value="within30">30日以内</option><option value="unknown">日付未確認</option></select></div>
+            <div class="filter-result"><span>表示中</span><strong id="renewalFilteredCount">0イベント</strong><small>契約数ではなく期限イベント数です</small></div>
+          </div>
+          <div class="table-card"><div class="table-header"><h3>期限一覧</h3><span class="subtle">Asia/Tokyo のカレンダー日基準・日付順</span></div><div class="table-scroll"><table><thead><tr><th>期日</th><th>区分</th><th>契約・製品</th><th>自動更新</th><th>担当</th><th>状態</th><th>操作</th></tr></thead><tbody id="renewalEventsBody"></tbody></table></div><div id="renewalEmpty" class="empty-state"><strong>該当する期限イベントがありません</strong></div></div>
+          <div id="contractEditPanel" class="form-card edit-panel" hidden>
+            <div class="card-heading"><span class="step">E</span><div><h3>契約関連情報だけを編集</h3><p id="contractEditTarget">—</p></div></div>
+            <div id="contractEditErrors" class="error-summary" role="alert" tabindex="-1" hidden><strong>入力内容を確認してください</strong><ul></ul></div>
+            <form id="contractEditForm" novalidate>
+              <input id="contractEditId" type="hidden">
+              <div class="form-grid">
+                <div class="field"><label for="editEndDate">利用終了日</label><input id="editEndDate" type="date"><small>変更すると権利期間と有効割当判定へ影響します。</small></div>
+                <div class="field"><label for="editNextRenewalDate">次回更新日</label><input id="editNextRenewalDate" type="date"></div>
+                <div class="field"><label for="editRenewal">自動更新区分</label><select id="editRenewal"><option value="">未入力</option><option>あり</option><option>なし</option><option>不明</option><option>該当なし</option></select></div>
+                <div class="field"><label for="editCancellationDeadline">解約通知期限</label><input id="editCancellationDeadline" type="date"></div>
+                <div class="field"><label for="editManager">担当者</label><input id="editManager"></div>
+                <div class="field full"><label for="editContractNotes">契約関連備考</label><textarea id="editContractNotes" rows="3"></textarea><small>後日提出契約など根拠不明の場合は、既存の確認状態を変更しません。</small></div>
+              </div>
+              <div class="warning-callout"><strong>保存の意味</strong> 予定日や担当情報の修正記録です。契約延長・更新完了・利用権拡大を自動成立させず、確認状態も変更しません。</div>
+              <div class="form-actions"><span></span><div><button id="cancelContractEdit" class="button ghost" type="button">キャンセル</button><button id="saveContractEdit" class="button primary" type="submit">変更履歴を残して保存</button></div></div>
+            </form>
+          </div>
+          <div class="table-card history-card"><div class="table-header"><h3>期限変更履歴</h3><span class="subtle">変更前後・変更日時を保持</span></div><div class="table-scroll"><table><thead><tr><th>日時</th><th>契約</th><th>変更項目</th><th>変更前</th><th>変更後</th></tr></thead><tbody id="contractHistoryBody"></tbody></table></div><div id="historyEmpty" class="empty-state"><strong>期限変更履歴はありません</strong></div></div>
+          <aside class="future-note"><strong>画面内アラートのみ</strong><span>この一覧は購入、更新、解約、メール送信を自動実行しません。永続ライセンスへ架空の更新日や保守期限を自動設定しません。</span></aside>
+        </section>
+      </main>
+      <footer class="app-foot"><span><svg class="icon" aria-hidden="true"><use href="#sky-info"></use></svg>デモ環境 · 実データ投入不可</span><span>このブラウザ内にのみ保存されます。</span></footer>
+    </div>
+  </div>
+
+  <dialog id="cancelDialog" aria-labelledby="cancelDialogTitle"><div class="dialog-body"><h2 id="cancelDialogTitle">入力を取り消しますか？</h2><p>保存していない入力内容は失われます。</p><div class="dialog-actions"><button id="keepEditing" class="button secondary" type="button">編集を続ける</button><button id="discardChanges" class="button danger-button" type="button">入力を破棄</button></div></div></dialog>
+  <dialog id="clearDialog" aria-labelledby="clearDialogTitle"><div class="dialog-body"><h2 id="clearDialogTitle">試作データを全消去しますか？</h2><p>このブラウザのv2領域に保存したライセンス、PC、ソフトの紐づけ、サーバー、割当、契約・取込・編集履歴を削除します。移行前バックアップは残ります。元に戻せません。</p><div class="dialog-actions"><button id="keepData" class="button secondary" type="button">戻る</button><button id="confirmClear" class="button danger-button" type="button">全消去</button></div></div></dialog>
+</body>
+</html>

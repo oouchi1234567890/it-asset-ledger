@@ -1,0 +1,9 @@
+{
+  "name": "license-register-prototype",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js 4175",
+    "test": "node --test prototype.test.js pc-registration.test.js"
+  }
+}

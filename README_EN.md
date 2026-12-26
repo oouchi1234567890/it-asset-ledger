@@ -12,52 +12,79 @@ This is a prototype for local evaluation, built with React, TypeScript, and Clou
 >
 > The configuration is not intended for production use or cloud deployment. Please use fictional data only. Do not enter actual company information, contract information, personal data, or license keys.
 
+## PCs and software licenses in the local prototype
+
+[Add a PC](#add-a-pc) · [Software license purchase](#software-license-purchase) · [Add software to a PC](#add-software-to-a-pc) · [PC list](#pc-list)
+
+This walkthrough assigns one of five Office licenses to a sales laptop. You can record the PC and the purchase in either order. Recording a purchase creates a ledger entry. It does not place an order or process a payment.
+
+From the repository root, run `node license-register-prototype/server.js 4175` and open [the local prototype](http://127.0.0.1:4175/). It needs no additional packages. The browser stores these records locally, separately from D1.
+
+> The standalone prototype has a Japanese interface. For this guide, we translated its labels into English in the capture browser and used fictional records. The [Japanese guide](license-register-prototype/README.md) shows the original screens.
+
+### Add a PC
+
+Open **Licenses → Add a PC** and select **Fill sample PC**. In an empty ledger, the first asset code is `PC-DEMO-1`. To save the laptop first, select **Choose software**, continue with the PC alone, then review and save.
+
+![Add a PC form with asset code PC-DEMO-1, Sales laptop 1, Example Co., Tokyo HQ and Demo User](license-register-prototype/docs/screenshots/pc-add-en.jpg)
+
+### Software license purchase
+
+Open **Licenses → Software license purchase** and choose **Office per device**. Check that **Quantity** shows five devices, then select **Review and register**. This creates a single contract with five licenses available for assignment.
+
+![Software license purchase showing Microsoft Office LTSC Standard 2024 and the Perpetual contract type](license-register-prototype/docs/screenshots/license-purchase-en.jpg)
+
+### Add software to a PC
+
+Choose **Add software to a PC**, select `PC-DEMO-1` and enter the name of the person recording the change. Select **Choose software → Office**, then pick the purchase under **License holding**. Check the contract ID and **Assign one device** before you review and save.
+
+![Sales laptop 1 with Office and contract LIC-20261226-001 selected for a one-device assignment](license-register-prototype/docs/screenshots/add-software-en.jpg)
+
+### PC list
+
+Open **PC list** and search for the asset code or product name. **One device assigned** confirms the link. Select the blue contract name to see the linked PC and check that one of the five licenses is in use.
+
+![PC list showing Sales laptop 1 linked to its Office contract with one device assigned](license-register-prototype/docs/screenshots/pc-list-en.jpg)
+
 ## Screen examples
 
-The **Oshin Assets D1 development build** uses a top navigation bar and a light blue background. Desktop users can compare contracts in a table. On a narrow screen, each contract appears as a separate card.
+The **Oshin Assets D1 development build** shows contracts in a table on desktop and as individual cards on mobile. Use the language menu in the header to select **English**.
 
 [License list](#license-list) · [Management overview](#management-overview) · [Registration](#registration) · [Mobile view](#mobile-view)
 
-> These screenshots show fictional data in the Japanese development build. Menu names and layouts may differ from the code in this repository. A fresh installation starts without these records.
+> These screenshots use the English interface and fictional records from a D1 development build. Menus and layouts may differ from the version in this repository. A fresh installation starts without these records.
 
 ### License list
 
-Open **Licenses → All Licenses** to compare purchased quantities, calculated holdings, and verification status.
+Open **Licenses → All Licenses** to compare purchased quantities, calculated holdings and verification status. Search by product, manufacturer or management ID, then filter by state or contract type.
 
-![Japanese license list showing 30 matching contracts, with 28 verified and 2 needing review](docs/screenshots/Oshin-D1-licenses.png)
+![All Licenses in English showing 12 matching records, 10 verified and 2 needing review](docs/screenshots/Oshin-D1-licenses-en.jpg)
 
-- **Find a contract.** Search by product, manufacturer, or management ID, then narrow the results by state and contract type. The three counts above the table reflect the current filters.
-- **Read the status indicators.** The first Windows 11 contract is active, but its holdings have yet to be calculated. The amber badge flags the record for review. The green dot indicates that the contract is active.
-- **Open a record.** Select the blue management ID or the arrow at the end of a row. The example shows the first 10 of 30 matches.
+The first Office contract shows five devices purchased and five in calculated holdings. The Windows 11 contract is active, but its holdings still need review. Select the blue management ID or the arrow to inspect a record.
 
 ### Management overview
 
-Open **License Management** to see holdings on the selected date and a 12-month summary of shortages, surplus, and estimated costs.
+Open **License Management** to check holdings on the selected date. The cards separate perpetual and subscription contracts and keep measurement units distinct.
 
-![Japanese management overview with three holdings cards and a summary of shortages, surplus, and costs](docs/screenshots/Oshin-D1-overview.png)
+![License Management showing 24 cores, 7 devices and 95 users, followed by the shortage, surplus and cost summary](docs/screenshots/Oshin-D1-overview-en.jpg)
 
-- **Read each metric separately.** The example shows 16 cores, 55 NUP, 55 Processor units, and 80 users. The quantities stay separate because the licensing metrics differ.
-- **Choose a category.** The first card opens the holdings list. The second opens perpetual contracts. The subscription card takes you to contract and subscription management.
-- **Review the evidence.** The arrow above the cost summary opens a product breakdown of potential purchases and surplus.
+This example has perpetual licenses for 24 cores and 7 devices, plus subscriptions for 95 users. The 12-month summary shows dashes because no comparable demand has been entered. Enter requirements before drawing conclusions about a shortage or surplus.
 
 ### Registration
 
-Choose **+ New** in the upper right of the license list to record a purchase. You can register a contract before assigning it to a device or user.
+Select **New** at the top of the license list to record a purchase. Enter the manufacturer, product name and contract type in **Basic information**. The ledger assigns a management ID when you save.
 
-![Japanese registration form showing sample buttons, the automatic management ID, and required manufacturer and product fields](docs/screenshots/Oshin-D1-registration.png)
+![Software license purchase in English with sample buttons and required fields highlighted in Basic information](docs/screenshots/Oshin-D1-registration-en.jpg)
 
-1. Enter the manufacturer, product name, and contract type. An asterisk marks required fields. The application assigns the management ID when you save.
-2. Review quantities, purchase units, contract dates, usage terms, and management information. The sample buttons at the top let you try configurations such as SQL Server.
-3. For an Office suite, check the order before entering separate licenses for included applications such as Excel or Word. This avoids double counting.
+Use **Office LTSC configuration** to try a sample. Check the quantity, unit, dates and usage terms against the order. When the purchase covers a suite, record individual applications separately only if the order lists them as separate purchases.
 
 ### Mobile view
 
-At **390 pixels wide**, the same contracts appear as cards below the search and filter controls.
+At a width of **390 pixels**, the filters appear above a stack of contract cards. Use the menu at the upper left to switch ledgers or **New** to record a purchase.
 
-![Japanese mobile license list showing filters and the Windows 11 card with quantities, status, and last update](docs/screenshots/Oshin-D1-mobile.png)
+![Mobile All Licenses view in English with search filters and a verified Office LTSC Standard card for five devices](docs/screenshots/Oshin-D1-mobile-en.jpg)
 
-- Open the menu at the top left to switch ledgers, or use the button at the top right to register a purchase.
-- Each card lists the management ID, quantities, verification status, contract state, and last update vertically. Tap the arrow in the upper right of the card to open the record.
+The first card shows the same Office contract as the desktop table. Tap the arrow on the card to see its details.
 
 ## 1. Project goals
 
@@ -200,7 +227,8 @@ it-asset-ledger/
 ├── worker/              # API and back-end logic
 ├── migrations/          # Local database schema and migration history
 ├── public/              # Static files
-├── docs/screenshots/    # Screenshots used in both READMEs
+├── docs/screenshots/    # D1 screenshots in English and Japanese
+├── license-register-prototype/  # Standalone prototype, guide and screenshots
 ├── package.json         # Dependencies and commands
 ├── wrangler.jsonc       # Local Workers/D1 configuration
 ├── README.md            # Japanese documentation
@@ -215,7 +243,7 @@ On December 26, 2026, we checked the updated design in the D1 development enviro
 - We tested search, filters, pagination, record details, and language switching at desktop and mobile widths.
 - Type checking, the build, and all 323 automated tests passed.
 
-This GitHub version is an evaluation copy that excludes personal information and local databases. The results above refer to the original development version. A fresh clone of this repository has not yet been independently retested. The original test files are not included in this repository.
+This GitHub version is an evaluation copy that excludes personal information and local databases. The results above refer to the original development version. A fresh clone of this repository has not yet been independently retested. The original D1 test files are not included. To run the standalone prototype tests, run `npm test` in `license-register-prototype`.
 
 Remaining work:
 
